@@ -1,8 +1,8 @@
 import { Match } from "./match.model"
 
-export interface Team {
+export interface TeamModel {
   id?: number;
-  name?: string;
+  name: string;
   total_points?: number;
   matches?: Match[]
 }

@@ -1,9 +1,8 @@
-import { Team } from './team.model'
 
-export interface Nation {
+export interface NationModel {
   id?: number;
-  name?: string;
+  name: string;
   code_iso?: string;
+  tournamentId: number;
   total_points?: number;
-  teams?: Team[];
 }

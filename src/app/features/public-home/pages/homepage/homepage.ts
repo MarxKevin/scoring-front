@@ -1,7 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { TournamentService } from '../../../tournaments/services/tournament';
-import { TournamentModel } from '../../../tournaments/models/tournament.model';
+import { TournamentDetailsModel } from '../../../tournaments/models/tournamentDetails.model';
+import { TournamentDetailsService } from '../../../tournaments/services/tournament-details'
+
 
 @Component({
   selector: 'app-homepage',
@@ -9,16 +10,27 @@ import { TournamentModel } from '../../../tournaments/models/tournament.model';
   templateUrl: './homepage.html',
   styleUrl: './homepage.css',
 })
-export class Homepage {
+export class Homepage implements OnInit {
 
-  tournamentService = inject(TournamentService)
+  /*tournamentService = inject(TournamentService)
   currentTournament = signal<TournamentModel | null>(null)
+  nationsService = inject(NationService)
+  nations = signal<NationModel | null>(null)
 
   ngOnInit(): void {
-    this.getCurrentTournament()
+    this.getCurrentTournamentWithNations()
+  }*/
+
+  tournamentDetails: TournamentDetailsModel | null = null;
+
+  constructor(
+    private tournamentDetailsService: TournamentDetailsService
+  ) {}
+
+  ngOnInit(): void {
+    this.tournamentDetails =
+      this.tournamentDetailsService.getCurrentTournamentWithNations();
+      console.table(this.tournamentDetails)
   }
 
-  getCurrentTournament(){
-    this.currentTournament.set(this.tournamentService.getCurrentTournament())
-  }
 }

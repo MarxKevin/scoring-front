@@ -1,12 +1,12 @@
 <header class="bg-blue-950 text-amber-600 px-8 py-4 flex justify-between border-b-1 border-amber-600">
     <div class="flex flex-wrap content-center">
-        {{currentTournament()?.name}}
+        {{tournamentDetails?.tournament?.name}}
     </div>
     <div>
         <div>
-            <span>{{currentTournament()?.startDate | date:'dd/MM/yyyy'}}</span>
-            @if(currentTournament()?.startDate !== null) {
-                <span> - {{currentTournament()?.startDate | date:'dd/MM/yyyy'}}</span>
+            <span>{{tournamentDetails?.tournament?.startDate | date:'dd/MM/yyyy'}}</span>
+            @if(tournamentDetails?.tournament?.endDate !== null) {
+                <span> - {{tournamentDetails?.tournament?.endDate | date:'dd/MM/yyyy'}}</span>
             }
         </div>
     </div>
@@ -15,7 +15,21 @@
 <main>
     <div class="">
         <div>
-            {{currentTournament()?.name}}
+            {{tournamentDetails?.tournament?.name}}
+        </div>
+        <div>
+            {{tournamentDetails?.tournament?.game}}
+            @if(tournamentDetails?.tournament?.game !== "") {
+                <span> · </span>
+            }
+            {{tournamentDetails?.tournament?.startDate | date: 'dd MMMM yyyy'}}
+        </div>
+        <div>
+            @for (nation of tournamentDetails?.nations; track $index) {
+                <span>{{nation.code_iso}}</span>
+                <span>{{nation.name}}</span>
+                @if ($index < tournamentDetails.nations.length) {}
+            }
         </div>
     </div>
 </main>
